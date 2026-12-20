@@ -19,8 +19,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: report-s{{ matrix.os }}-${{ matrix.node }}
-          path: report-s{{ matrix.os }}-${{ matrix.node }}.txt
+          name: report-${{ matrix.os }}-${{ matrix.node }}
+          path: report-${{ matrix.os }}-${{ matrix.node }}.txt
   report:
     needs: test
     if: always()
