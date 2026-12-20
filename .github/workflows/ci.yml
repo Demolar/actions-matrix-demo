@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push: 
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: 
+  contents: read
+
+jobs:
+  test:
+    name: Node ${{ matrix.node-version }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [22, 24]
+        os: [ubuntu-latest, windows-latest]
+
+steps:
+  - name: Checkout repository
+    uses: actions/checkout@v4
+
+  - name: Set up Node.js ${{ matrix.node-version }}
+    uses: actions/setup-node@v4
+    with:
+      node-version: ${{ matrix.node-version }}
+  - name: Show Node and npm versions
+    run: node --version && npm --version
+
+  - name: Run tests and save report
+    shell: bash
+    run: |
+      set -o pipefail
+      mkdir -p test-reports
+      npm test 2>&1 | tee "test-reports/report-node-${{ matrix.node-version }}-${{ matrix.os }}.txt"
+  
+  - name: Upload test report artifact
+    if: always()
+    uses: actions.upload-artifact@v4
+    with: 
+      name: test-report-node${{ matrix.node-version }}-${{ matrix.os }}
+      path: test-reports/
+      if-no-files-found: error
+
+  - name: Add result to job summary
+    if: always()
+    shell: bash
+    run: |
+      { 
+       echo "### Matrix job finished" 
+      echo ""
+      echo "| field | value |"
+      echo "| -- | -- |"
+      echo " Node.js | ${{ matrix.node-version }} |"
+      echo "| OS | ${{ matrix.os }} |"
+      } >> "$GITHUB_STEP_SUMMARY" 
+    
+      
+      
+
+      
+    
