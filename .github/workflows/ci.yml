@@ -13,10 +13,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
-      - run: npm test > report.txt 2>&1
+      - name: Run tests
+        id: test
+        run: npm test > report.txt 2>&1
         shell: bash
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: report-${{ matrix.os }}-${{ matrix.node }}
           path: report.txt
+      - name: Add job summary
+        if: always()
+        shell: bash
+        run: | 
+          {
+          echo "### Matrix result"
+          echo "- OS: ${{ matrix.os }}"
+          echo "- Node.js: ${{ matrix.node }}"
+          echo "- Tests: ${{steps.test.outcome }}
+          } >> "$GITHUB_STEP_SUMMARY"
