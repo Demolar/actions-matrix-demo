@@ -25,5 +25,5 @@ test('divide returns the quotient of two numbers', () => {
 });
 
 test('divide throws when the divisor is zero', () => {
-  assert.throws(() => divide(1, 0), /Cannot divide by zero/);
+  assert.throws(() => divide(1, 0), /Cannot divide any value by zero/);
 });
