@@ -3,7 +3,7 @@
 A tiny zero-dependency Node.js calculator used to demonstrate a GitHub Actions
 **test matrix**.
 to test the CI i will open a PR
-
+hi
 ## Project layout
 
 ```
