@@ -1,7 +1,7 @@
 # actions-matrix-demo
 
-A tiny zero-dependency Node.js calculator used to demonstrate a GitHub Action
-hi,imade some new changes
+A tiny zero-dependency Node.js calculator used to demonstrate a GitHub
+smaple changes
 ## Project layout
 
 ```
