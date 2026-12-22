@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: {noded-version: 24, cache: npm}
+        with: {node-version: 24, cache: npm}
       - run: npm test > report-${{ matrix.os }}.txt 2>&1
         shell: bash
       - uses: actions/upload-artifact@v4
@@ -25,7 +25,7 @@ jobs:
     environment: github-pages
     steps: 
       - uses: actions/download-artifact@v4
-        with: {pattern: report-*, path site, merge-multiple: true}
+        with: {pattern: report-*, path: site, merge-multiple: true}
       - run: |
             { echo '<h1> CI test Reports</h1><pre>'; cat site/*.txt; echo '</pre>'; } > site/index.html
       - uses: actions/upload-artifact@v4
